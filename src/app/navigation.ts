@@ -35,12 +35,21 @@ export interface NavGroup {
   hidden: boolean;
 }
 export type Theme = "system" | "light" | "dark";
+export const themeTransitions = [
+  { value: "fade", label: "柔和渐变" },
+  { value: "wipe", label: "横向擦拭" },
+  { value: "circle", label: "圆形扩散" },
+  { value: "none", label: "无动画" },
+] as const;
+export type ThemeTransition = typeof themeTransitions[number]["value"];
+
 /**
  * Each destination belongs to exactly one group. Pinning keeps its place there for when it is unpinned.
  * Hiding the destination or its group also hides its pinned entry.
  */
 export interface Preferences {
   theme: Theme;
+  themeTransition: ThemeTransition;
   /** Glass strength within the current theme's range (0–100), retained while the effect is disabled. */
   translucency: { enabled: boolean; percent: number };
   sidebar: "auto" | "expanded" | "collapsed";
@@ -51,6 +60,7 @@ export interface Preferences {
 
 export const defaults: Preferences = {
   theme: "system",
+  themeTransition: "fade",
   translucency: { enabled: true, percent: 65 },
   sidebar: "collapsed",
   groups: [

@@ -75,3 +75,58 @@
     }
   }
 }
+
+:root[data-theme-transition]::view-transition {
+  pointer-events: none;
+}
+
+/* Keep the browser's paired opacity animations and additive blending for a true crossfade. */
+:root[data-theme-transition]::view-transition-group(root) {
+  animation-duration: 240ms;
+}
+
+@supports (mask-composite: exclude) {
+  :root[data-theme-transition="wipe"] {
+    --theme-reveal-mask: linear-gradient(to right, black calc(100% - 6px), transparent);
+    --theme-reveal-origin: left center;
+    --theme-reveal-from: 0% 100%;
+    --theme-reveal-to: calc(100% + 6px) 100%;
+  }
+  :root[data-theme-transition="circle"] {
+    --theme-reveal-mask: radial-gradient(circle closest-side, black calc(100% - 2px), transparent);
+    --theme-reveal-origin: center;
+    --theme-reveal-from: 0vmax 0vmax;
+    /* This diameter reaches all four corners, including in a square viewport. */
+    --theme-reveal-to: 145vmax 145vmax;
+  }
+
+  :root:is([data-theme-transition="wipe"], [data-theme-transition="circle"])::view-transition-old(root),
+  :root:is([data-theme-transition="wipe"], [data-theme-transition="circle"])::view-transition-new(root) {
+    mask-image: var(--theme-reveal-mask);
+    mask-repeat: no-repeat;
+    mask-position: var(--theme-reveal-origin);
+    mix-blend-mode: plus-lighter;
+    animation: theme-reveal 340ms ease-in-out both;
+  }
+  /* Cut the revealed area out of the old image so translucent text and Acrylic only paint once. */
+  :root:is([data-theme-transition="wipe"], [data-theme-transition="circle"])::view-transition-old(root) {
+    mask-image: var(--theme-reveal-mask), linear-gradient(black, black);
+    mask-composite: exclude;
+  }
+  @keyframes theme-reveal {
+    from { mask-size: var(--theme-reveal-from), 100% 100%; }
+    to { mask-size: var(--theme-reveal-to), 100% 100%; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  :root[data-theme-transition]::view-transition-group(root),
+  :root[data-theme-transition]::view-transition-old(root),
+  :root[data-theme-transition]::view-transition-new(root) {
+    animation: none;
+    mask-image: none;
+  }
+  :root[data-theme-transition]::view-transition-old(root) {
+    display: none;
+  }
+}

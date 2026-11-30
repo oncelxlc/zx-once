@@ -178,9 +178,30 @@ it("adds the island to an existing customized navigation without resetting prefe
     group.id === "workbench" ? { ...group, title: "常用" } : group);
   const expected = { ...defaults, sidebar: "collapsed", groups, pins: ["projects"] };
   const previous = groups.map(group => ({ ...group, items: group.items.filter(id => id !== "island") }));
-  localStorage.setItem("zx-once.workbench.preferences.v1", JSON.stringify({ ...expected, translucency: undefined, groups: previous }));
+  localStorage.setItem("zx-once.workbench.preferences.v1", JSON.stringify({
+    ...expected, themeTransition: undefined, translucency: undefined, groups: previous,
+  }));
   const store = renderAt("#/");
   expect(store.getState().preferences).toEqual(expected);
+});
+
+it("recovers an unknown transition and restores the chosen effect after reload", async () => {
+  mockLocalStorage();
+  const saved = { ...defaults, theme: "dark", pins: ["projects"] };
+  localStorage.setItem("zx-once.workbench.preferences.v1", JSON.stringify({ ...saved, themeTransition: "obsolete" }));
+  const store = renderAt("#/settings/appearance");
+  const trigger = await screen.findByRole("combobox", { name: "主题切换动效" });
+  expect(within(trigger).getByText("柔和渐变")).toBeTruthy();
+  fireEvent.mouseDown(trigger, { button: 0 });
+  const option = await screen.findByRole("option", { name: "圆形扩散" });
+  for (const name of ["柔和渐变", "横向擦拭", "无动画"]) expect(screen.getByRole("option", { name })).toBeTruthy();
+  fireEvent.pointerDown(option, { pointerType: "mouse", button: 0 });
+  fireEvent.click(option);
+  expect(store.getState().preferences).toEqual({ ...saved, themeTransition: "circle" });
+  cleanup();
+  renderAt("#/settings/appearance");
+  const restored = await screen.findByRole("combobox", { name: "主题切换动效" });
+  expect(within(restored).getByText("圆形扩散")).toBeTruthy();
 });
 
 it.each([

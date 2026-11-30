@@ -6,9 +6,10 @@ import { Field, FieldDescription, FieldGroup, FieldLabel, FieldTitle } from "../
 import { Slider } from "../components/ui/slider";
 import { ToggleGroup, ToggleGroupItem } from "../components/ui/toggle-group";
 import type { RootState } from "../store";
+import { ChoiceSelect } from "./ChoiceSelect";
 import { NavigationEditor } from "./NavigationEditor";
-import type { Theme } from "./navigation";
-import { setTheme, setTransparencyPercent, setTranslucency } from "./preferencesSlice";
+import { themeTransitions, type Theme } from "./navigation";
+import { setTheme, setThemeTransition, setTransparencyPercent, setTranslucency } from "./preferencesSlice";
 import { SecondaryNav, WorkbenchPage } from "./WorkbenchPage";
 import { Panel } from "./workbenchUi";
 
@@ -25,7 +26,7 @@ const themes = [
 
 export function SettingsPage() {
   const { pathname } = useLocation();
-  const { theme, translucency } = useSelector((state: RootState) => state.preferences);
+  const { theme, themeTransition, translucency } = useSelector((state: RootState) => state.preferences);
   const dispatch = useDispatch();
   const section = sections.find(item => item.to === pathname) ?? sections[0];
   return <WorkbenchPage title="设置" view={section.to} navigation={<SecondaryNav label="工作台设置"
@@ -43,6 +44,11 @@ export function SettingsPage() {
               <Icon aria-hidden="true" />{name}<Check aria-hidden="true" className="invisible group-aria-pressed/toggle:visible" />
             </ToggleGroupItem>)}
         </ToggleGroup>
+        <Field orientation="horizontal" className="mt-3 flex-wrap">
+          <FieldLabel htmlFor="theme-transition">主题切换动效</FieldLabel>
+          <ChoiceSelect id="theme-transition" value={themeTransition} options={themeTransitions}
+            onValueChange={effect => dispatch(setThemeTransition(effect))} />
+        </Field>
       </Panel>
       <Panel title="半透明效果">
         <FieldGroup className="max-w-md gap-3">

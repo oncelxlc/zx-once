@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { readPreference, writePreference } from "./localPreferences";
-import { defaults, destinations, isNavId, type NavGroup, type NavId, type Preferences, type Theme } from "./navigation";
+import { defaults, destinations, isNavId, themeTransitions, type NavGroup, type NavId, type Preferences,
+  type Theme, type ThemeTransition } from "./navigation";
 
 const storageKey = "zx-once.workbench.preferences.v1";
 
@@ -21,7 +22,7 @@ function isGroup(value: unknown): value is NavGroup {
     && typeof value.title === "string" && Boolean(value.title.trim()) && isIdList(value.items)
     && typeof value.hidden === "boolean";
 }
-function hasSavedNavigation(value: unknown): value is Omit<Preferences, "translucency"> {
+function hasSavedNavigation(value: unknown): value is Omit<Preferences, "translucency" | "themeTransition"> {
   if (!isRecord(value) || !isTheme(value.theme)
     || (value.sidebar !== "auto" && value.sidebar !== "expanded" && value.sidebar !== "collapsed")
     || !isIdList(value.hidden) || !isIdList(value.pins)
@@ -36,6 +37,9 @@ function hasSavedNavigation(value: unknown): value is Omit<Preferences, "translu
 
 function load(): Preferences {
   const saved = readPreference(storageKey);
+  // Older preferences may have a customized navigation but no transition setting.
+  const savedTransition = isRecord(saved) ? saved.themeTransition : undefined;
+  const themeTransition = themeTransitions.find(option => option.value === savedTransition)?.value ?? defaults.themeTransition;
   const translucency = { ...defaults.translucency };
   if (isRecord(saved) && isRecord(saved.translucency)) {
     const effect = saved.translucency;
@@ -46,7 +50,7 @@ function load(): Preferences {
   }
   if (!hasSavedNavigation(saved)) {
     // The first-paint script in index.html already applied a valid theme independently of navigation data.
-    return { ...defaults, translucency, theme: isRecord(saved) && isTheme(saved.theme) ? saved.theme : defaults.theme };
+    return { ...defaults, translucency, themeTransition, theme: isRecord(saved) && isTheme(saved.theme) ? saved.theme : defaults.theme };
   }
   // Older preferences also stored a collapsed flag on each group.
   const groups = saved.groups.map(({ id, title, items, hidden }) => ({ id, title, items, hidden }));
@@ -54,7 +58,7 @@ function load(): Preferences {
     const workbench = groups.find(group => group.id === "workbench") ?? groups[0];
     workbench.items.push("island");
   }
-  return { ...saved, translucency, sidebar: saved.sidebar === "auto" ? defaults.sidebar : saved.sidebar, groups };
+  return { ...saved, translucency, themeTransition, sidebar: saved.sidebar === "auto" ? defaults.sidebar : saved.sidebar, groups };
 }
 
 export function persistPreferences(value: Preferences) {
@@ -66,6 +70,7 @@ const preferences = createSlice({
   initialState: load,
   reducers: {
     setTheme(state, { payload }: PayloadAction<Theme>) { state.theme = payload; },
+    setThemeTransition(state, { payload }: PayloadAction<ThemeTransition>) { state.themeTransition = payload; },
     setTranslucency(state, { payload }: PayloadAction<boolean>) {
       state.translucency.enabled = payload;
     },
@@ -114,6 +119,6 @@ const preferences = createSlice({
   },
 });
 
-export const { setTheme, setTranslucency, setTransparencyPercent, setSidebar, toggleHidden, togglePin, addGroup, renameGroup,
+export const { setTheme, setThemeTransition, setTranslucency, setTransparencyPercent, setSidebar, toggleHidden, togglePin, addGroup, renameGroup,
   toggleGroupVisibility, moveGroup, moveItem, resetNavigation } = preferences.actions;
 export const preferencesReducer = preferences.reducer;
