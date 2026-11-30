@@ -36,7 +36,7 @@ it("syncs one frame transparency with the theme and accessibility settings", asy
   const ipc = vi.fn().mockResolvedValue(true);
   mockIPC((cmd, args) => { if (cmd === "set_main_window_chrome") return ipc(cmd, args); }, { shouldMockEvents: true });
   const store = mount();
-  const light = { dark: false, transparencyPercent: 65, background: "#fefefe", foreground: "#123456", border: "#dddddd" };
+  const light = { dark: false, transparencyPercent: 19, background: "#fefefe", foreground: "#123456", border: "#dddddd" };
   const dark = { dark: true, transparencyPercent: 65, background: "#181818", foreground: "#abcdef", border: "#333333" };
   const solid = { ...light, transparencyPercent: 0 };
   try {
@@ -70,13 +70,13 @@ it("syncs one frame transparency with the theme and accessibility settings", asy
     act(() => { store.dispatch(setTransparencyPercent(33)); });
     // Moving the slider should keep the current native surface until the next tint is ready.
     expect(document.documentElement.dataset.nativeBackdrop).toBe("true");
-    await waitFor(() => expect(ipc).toHaveBeenLastCalledWith("set_main_window_chrome", { ...light, transparencyPercent: 33 }));
+    await waitFor(() => expect(ipc).toHaveBeenLastCalledWith("set_main_window_chrome", { ...light, transparencyPercent: 10 }));
     act(() => { store.dispatch(setTranslucency(false)); });
     await waitFor(() => expect(ipc).toHaveBeenLastCalledWith("set_main_window_chrome", solid));
     expect(document.documentElement.dataset.nativeBackdrop).toBe("false");
     ipc.mockResolvedValue(false);
     act(() => { store.dispatch(setTranslucency(true)); });
-    await waitFor(() => expect(ipc).toHaveBeenLastCalledWith("set_main_window_chrome", { ...light, transparencyPercent: 33 }));
+    await waitFor(() => expect(ipc).toHaveBeenLastCalledWith("set_main_window_chrome", { ...light, transparencyPercent: 10 }));
     expect(document.documentElement.dataset.nativeBackdrop).toBe("false");
   } finally {
     sheet.remove();
@@ -97,6 +97,16 @@ it("applies browser appearance changes to the document, including portalled navi
   expect(document.documentElement.dataset.nativeBackdrop).toBeUndefined();
   expect(document.documentElement.dataset.translucent).toBe("true");
   expect(document.documentElement.style.getPropertyValue("--frame-transparency")).toBe("85%");
+  expect(document.documentElement.style.getPropertyValue("--drawer-transparency")).toBe("13.6%");
+  act(() => {
+    store.dispatch(setTheme("light"));
+    store.dispatch(setTransparencyPercent(100));
+  });
+  expect(document.documentElement.style.getPropertyValue("--frame-transparency")).toBe("28%");
+  expect(document.documentElement.style.getPropertyValue("--drawer-transparency")).toBe("16%");
+  act(() => { store.dispatch(setTransparencyPercent(0)); });
+  expect(document.documentElement.dataset.translucent).toBe("false");
+  expect(document.documentElement.style.getPropertyValue("--drawer-transparency")).toBe("0%");
   expect(ipc).not.toHaveBeenCalled();
 });
 

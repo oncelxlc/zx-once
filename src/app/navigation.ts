@@ -41,7 +41,7 @@ export type Theme = "system" | "light" | "dark";
  */
 export interface Preferences {
   theme: Theme;
-  /** Percent is the backdrop's contribution (0–100), retained while the effect is disabled. */
+  /** Glass strength within the current theme's range (0–100), retained while the effect is disabled. */
   translucency: { enabled: boolean; percent: number };
   sidebar: "auto" | "expanded" | "collapsed";
   groups: NavGroup[];

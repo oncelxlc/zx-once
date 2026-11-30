@@ -13,6 +13,12 @@ it("composites the outer frame once while the page header and content keep their
   frame.dataset.slot = "sidebar-wrapper";
   const sidebar = document.createElement("aside");
   sidebar.dataset.slot = "sidebar-inner";
+  const label = document.createElement("span");
+  label.dataset.slot = "sidebar-group-label";
+  sidebar.append(label);
+  const drawer = document.createElement("aside");
+  drawer.dataset.sidebar = "sidebar";
+  drawer.dataset.mobile = "true";
   const header = document.createElement("header");
   header.dataset.slot = "workbench-header";
   const footer = document.createElement("footer");
@@ -22,14 +28,17 @@ it("composites the outer frame once while the page header and content keep their
   const style = document.createElement("style");
   // The utility classes normally supply solid fills after Tailwind compilation.
   style.textContent = 'html, body, [data-slot^="sidebar-"] { background-color: black; } main { background-color: var(--background); }\n'
+    + 'body { background-image: none; } [data-slot="sidebar-wrapper"], [data-mobile] { backdrop-filter: none; }\n'
     + stylesheet;
   document.head.append(style);
-  document.body.append(frame);
+  document.body.append(frame, drawer);
   root.dataset.translucent = "true";
   onTestFinished(() => {
     delete root.dataset.translucent;
     delete root.dataset.nativeBackdrop;
+    root.classList.remove("dark");
     frame.remove();
+    drawer.remove();
     style.remove();
   });
 
@@ -40,13 +49,35 @@ it("composites the outer frame once while the page header and content keep their
     rule instanceof CSSMediaRule && rule.conditionText === "not all and (prefers-reduced-transparency: reduce)");
   if (!normalColors || !allowTransparency) throw new Error("Missing translucency media rules");
   expect(getComputedStyle(root).getPropertyValue("--frame-transparency").trim()).toBe("0%");
+  expect(getComputedStyle(root).getPropertyValue("--drawer-transparency").trim()).toBe("0%");
   normalColors.media.mediaText = "screen";
   allowTransparency.media.mediaText = "screen";
   const fill = (element: Element) => getComputedStyle(element).backgroundColor;
+  const filter = (element: Element) => getComputedStyle(element).getPropertyValue("backdrop-filter");
   const transparent = "rgba(0, 0, 0, 0)";
+  const lightGlow = getComputedStyle(document.body).getPropertyValue("--frame-glow");
+  expect(lightGlow).toContain("--primary");
+  expect(getComputedStyle(label).color).toContain("82%");
+  root.classList.add("dark");
+  expect(getComputedStyle(document.body).getPropertyValue("--frame-glow")).toContain("--sidebar-border");
+  expect(getComputedStyle(label).color).not.toContain("82%");
+  root.classList.remove("dark");
   expect(fill(frame)).toContain("--frame-transparency");
   for (const native of [undefined, "false", "true"]) {
     if (native) root.dataset.nativeBackdrop = native;
+    if (native === undefined) {
+      expect(getComputedStyle(document.body).backgroundImage).toContain("gradient(");
+      expect(filter(frame)).toContain("blur(");
+    } else {
+      expect(getComputedStyle(document.body).backgroundImage).toBe("none");
+      expect(filter(frame)).toBe("none");
+    }
+    if (native === "false") {
+      expect(filter(drawer)).toBe("none");
+    } else {
+      expect(fill(drawer)).toContain("--drawer-transparency");
+      expect(filter(drawer)).toContain("blur(");
+    }
     expect(fill(sidebar)).toBe(transparent);
     expect(fill(footer)).toBe(transparent);
     expect(fill(header)).toBe(fill(main));
@@ -56,9 +87,16 @@ it("composites the outer frame once while the page header and content keep their
       for (const surface of [root, document.body, frame]) expect(fill(surface)).toBe(transparent);
     }
   }
+  delete root.dataset.nativeBackdrop;
+  root.dataset.translucent = "false";
+  expect(getComputedStyle(document.body).backgroundImage).toBe("none");
+  for (const element of [frame, drawer]) expect(filter(element)).toBe("none");
+  root.dataset.translucent = "true";
   for (const media of [allowTransparency, normalColors]) {
     media.media.mediaText = "print";
     for (const element of [root, document.body, frame, sidebar]) expect(fill(element)).toBe("rgb(0, 0, 0)");
+    for (const element of [frame, drawer]) expect(filter(element)).toBe("none");
+    expect(getComputedStyle(document.body).backgroundImage).toBe("none");
     media.media.mediaText = "screen";
   }
 });

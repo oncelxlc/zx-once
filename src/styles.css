@@ -5,6 +5,7 @@
 
 :root {
   --frame-transparency: 0%;
+  --drawer-transparency: 0%;
 }
 
 @layer base {
@@ -39,12 +40,20 @@
 @media (forced-colors: none) {
   /* Browsers without a transparency preference can still use the workbench setting. */
   @media not all and (prefers-reduced-transparency: reduce) {
-    /* A browser tab provides its own backing behind the entire frame, including the corner cutouts. */
+    /* A browser tab supplies the backdrop that the frame blurs through the corner cutouts as well. */
     :root[data-translucent="true"]:not([data-native-backdrop]) body {
-      background-color: color-mix(in srgb, var(--sidebar) 76%, var(--primary));
+      --frame-glow: color-mix(in srgb, var(--sidebar) 44%, var(--primary));
+      background-color: var(--sidebar);
+      background-image:
+        radial-gradient(ellipse at 0% 12%, var(--frame-glow), transparent 68%),
+        linear-gradient(140deg, var(--card), var(--sidebar) 55%, var(--sidebar-accent));
+    }
+    :root.dark[data-translucent="true"]:not([data-native-backdrop]) body {
+      --frame-glow: var(--sidebar-border);
     }
     :root[data-translucent="true"]:not([data-native-backdrop]) [data-slot="sidebar-wrapper"] {
       background-color: color-mix(in srgb, var(--sidebar), transparent var(--frame-transparency));
+      backdrop-filter: blur(18px) saturate(0.82);
     }
 
     /* The native window tints the caption and client area together. A second fill would leave seams. */
@@ -55,9 +64,13 @@
       background-color: transparent;
     }
 
+    :root:not(.dark)[data-translucent="true"]:not([data-native-backdrop="false"]) [data-slot="sidebar-group-label"] {
+      color: color-mix(in srgb, var(--sidebar-foreground) 82%, transparent);
+    }
+
     /* The portalled drawer covers page text, so keep its own surface legible at every setting. */
     :root[data-translucent="true"]:not([data-native-backdrop="false"]) [data-sidebar="sidebar"][data-mobile="true"] {
-      background-color: color-mix(in srgb, var(--sidebar), transparent calc(var(--frame-transparency) * 0.16));
+      background-color: color-mix(in srgb, var(--sidebar), transparent var(--drawer-transparency));
       backdrop-filter: blur(14px);
     }
   }

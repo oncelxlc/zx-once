@@ -24,16 +24,6 @@ export function AppShell() {
 
   useEffect(() => { persistPreferences(preferences); }, [preferences]);
   useLayoutEffect(() => {
-    // The mobile navigation is portalled outside the shell and inherits appearance from the document.
-    const root = document.documentElement;
-    root.dataset.translucent = String(enabled);
-    root.style.setProperty("--frame-transparency", `${percent}%`);
-    return () => {
-      delete root.dataset.translucent;
-      root.style.removeProperty("--frame-transparency");
-    };
-  }, [enabled, percent]);
-  useLayoutEffect(() => {
     if (!isWindowsDesktop()) return;
     const root = document.documentElement;
     // Keep the confirmed backdrop visible between slider updates. Only unmount releases this marker.
@@ -51,9 +41,15 @@ export function AppShell() {
       const dark = preferences.theme === "dark" || (preferences.theme === "system" && Boolean(systemTheme?.matches));
       root.classList.toggle("dark", dark);
       root.dataset.theme = dark ? "dark" : "light";
+      // The browser and Acrylic share a tint. Keep light chrome readable even over a dark desktop.
+      const framePercent = dark ? transparencyPercent : Math.ceil(transparencyPercent * 28 / 100);
+      root.dataset.translucent = String(framePercent > 0);
+      root.style.setProperty("--frame-transparency", `${framePercent}%`);
+      // The portalled drawer sits over page text and needs its own denser tint in either theme.
+      root.style.setProperty("--drawer-transparency", `${transparencyPercent * 16 / 100}%`);
       if (!desktop) return;
       const request = ++revision;
-      const effectivePercent = forcedColors?.matches || reducedTransparency?.matches ? 0 : transparencyPercent;
+      const effectivePercent = forcedColors?.matches || reducedTransparency?.matches ? 0 : framePercent;
       if (effectivePercent === 0) root.dataset.nativeBackdrop = "false";
       // Serialize HWND changes and use only the current reply to expose the WebView's transparent canvas.
       captionUpdate.current = captionUpdate.current.then(async () => {
@@ -80,6 +76,9 @@ export function AppShell() {
     reducedTransparency?.addEventListener("change", apply);
     return () => {
       revision++;
+      delete root.dataset.translucent;
+      root.style.removeProperty("--frame-transparency");
+      root.style.removeProperty("--drawer-transparency");
       systemTheme?.removeEventListener("change", apply);
       forcedColors?.removeEventListener("change", apply);
       reducedTransparency?.removeEventListener("change", apply);

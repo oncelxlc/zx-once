@@ -59,7 +59,7 @@ export function SettingsPage() {
             <Slider aria-labelledby="frame-transparency-label" aria-valuetext={translucency.percent + "%"}
               disabled={!translucency.enabled} value={[translucency.percent]}
               onValueChange={([percent]) => dispatch(setTransparencyPercent(percent))} />
-            <FieldDescription>数值越高，标题栏、导航栏和底部工具栏透出的背景越多。</FieldDescription>
+            <FieldDescription>调高后，外框的毛玻璃会透出更多背景。浅色主题保留浅灰底色，减轻外框与正文的明暗反差。</FieldDescription>
           </Field>
         </FieldGroup>
       </Panel>
