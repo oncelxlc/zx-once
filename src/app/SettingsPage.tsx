@@ -1,11 +1,11 @@
 import { Check, Monitor, Moon, Sun } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router";
-import { Checkbox } from "../components/ui/checkbox";
-import { Field, FieldDescription, FieldGroup, FieldLabel, FieldTitle } from "../components/ui/field";
-import { Slider } from "../components/ui/slider";
-import { ToggleGroup, ToggleGroupItem } from "../components/ui/toggle-group";
-import type { RootState } from "../store";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field, FieldDescription, FieldGroup, FieldLabel, FieldTitle } from "@/components/ui/field";
+import { Slider } from "@/components/ui/slider";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import type { RootState } from "@/store";
 import { ChoiceSelect } from "./ChoiceSelect";
 import { NavigationEditor } from "./NavigationEditor";
 import { themeTransitions, type Theme } from "./navigation";

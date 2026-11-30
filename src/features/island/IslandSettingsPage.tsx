@@ -1,12 +1,12 @@
 import * as stylex from "@stylexjs/stylex";
 import { useLayoutEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { QueryNavigation, WorkbenchPage } from "../../app/WorkbenchPage";
-import { Panel, ui } from "../../app/workbenchUi";
-import { Alert, AlertDescription } from "../../components/ui/alert";
-import { Button } from "../../components/ui/button";
-import { FieldDescription, FieldGroup, FieldSet } from "../../components/ui/field";
-import { mainWindowSession } from "../../mainWindowSession";
+import { QueryNavigation, WorkbenchPage } from "@/app/WorkbenchPage";
+import { Panel, ui } from "@/app/workbenchUi";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { FieldDescription, FieldGroup, FieldSet } from "@/components/ui/field";
+import { mainWindowSession } from "@/mainWindowSession";
 import defaults from "./defaults.json";
 import { islandApi } from "./islandApi";
 import { island } from "./islandSlice";

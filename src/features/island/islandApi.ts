@@ -1,6 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { isWindowsDesktop } from "../../lib/isWindowsDesktop";
+import { isWindowsDesktop } from "@/lib/isWindowsDesktop";
 import type { IslandConfig, IslandState } from "./types";
 
 export interface IslandDisplay {

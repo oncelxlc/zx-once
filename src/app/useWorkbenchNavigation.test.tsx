@@ -3,8 +3,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import { Provider } from "react-redux";
 import { HashRouter } from "react-router";
 import { afterEach, expect, it } from "vitest";
-import App from "../App";
-import { createAppStore } from "../store";
+import App from "@/App";
+import { createAppStore } from "@/store";
 
 afterEach(cleanup);
 
@@ -135,10 +135,16 @@ it("keeps later browser entries when app-back cleans a visited URL", async () =>
   await screen.findByRole("main", { name: "灵动岛设置" });
   fireEvent.click(action("返回"));
   await at("#/projects");
+  await screen.findByRole("main", { name: "项目" });
   fireEvent.click(action("返回"));
-  await waitFor(() => expect(window.location.hash).toMatch(/^#\/github\?tab=issues&account=/));
+  await waitFor(() => {
+    expect(window.location.hash).toMatch(/^#\/github\?tab=issues&account=/);
+    expect(store.getState().navigationHistory.pending).toBeNull();
+  });
   act(() => window.history.forward());
   await at("#/projects");
+  // The hash changes before the rendered page commits its history cursor.
+  await screen.findByRole("main", { name: "项目" });
   expect(visitCount(store)).toBe(3);
   fireEvent.click(action("前进"));
   await at("#/island");

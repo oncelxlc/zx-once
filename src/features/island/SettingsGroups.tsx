@@ -1,5 +1,5 @@
 import type { IslandDisplay } from "./islandApi";
-import { FieldDescription, FieldGroup } from "../../components/ui/field";
+import { FieldDescription, FieldGroup } from "@/components/ui/field";
 import defaults from "./defaults.json";
 import { isDefaultDarkSurface, lightSurface } from "./settingsStyles";
 import type { IslandConfig } from "./types";

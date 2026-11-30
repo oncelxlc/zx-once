@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { islandApi, type MediaStatus } from "./islandApi";
 import { PreviewContent, motionEasing } from "./PreviewContent";
 import { previewLayout, type PreviewState } from "./previewLayout";
-import { Button } from "../../components/ui/button";
+import { Button } from "@/components/ui/button";
 import type { IslandConfig } from "./types";
 
 export function IslandPreview({ config, desktop, report }: {

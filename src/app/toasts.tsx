@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { toast, Toaster } from "../components/ui/toast";
+import { toast, Toaster } from "@/components/ui/toast";
 
 export function notify(message: string, error = false) {
   toast.add({ title: message, type: error ? "error" : "success", priority: error ? "high" : "low" });

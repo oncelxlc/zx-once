@@ -2,10 +2,10 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { ArrowLeft, ArrowRight, PanelLeft } from "lucide-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { Button } from "../components/ui/button";
-import { useSidebar } from "../components/ui/sidebar";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../components/ui/tooltip";
-import { isWindowsDesktop } from "../lib/isWindowsDesktop";
+import { Button } from "@/components/ui/button";
+import { useSidebar } from "@/components/ui/sidebar";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { isWindowsDesktop } from "@/lib/isWindowsDesktop";
 import { useWorkbenchNavigation } from "./useWorkbenchNavigation";
 
 type Action = "back" | "forward" | "toggle-sidebar";

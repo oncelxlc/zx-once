@@ -3,7 +3,7 @@ import { act, cleanup, render } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
-import { createAppStore } from "../store";
+import { createAppStore } from "@/store";
 import { AppShell } from "./AppShell";
 import { setTheme, setThemeTransition, setTransparencyPercent } from "./preferencesSlice";
 

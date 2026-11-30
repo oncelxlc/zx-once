@@ -1,13 +1,13 @@
 import * as stylex from "@stylexjs/stylex";
 import { FlaskConical } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
-import { Alert, AlertDescription } from "../components/ui/alert";
-import { Button } from "../components/ui/button";
-import { Card, CardAction, CardContent, CardHeader, CardTitle } from "../components/ui/card";
-import { Empty, EmptyContent, EmptyHeader, EmptyTitle } from "../components/ui/empty";
-import { Field, FieldLabel } from "../components/ui/field";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Empty, EmptyContent, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { ChoiceSelect } from "./ChoiceSelect";
-import { Skeleton } from "../components/ui/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export { ui } from "./workbenchStyles";
 export { Dialog } from "./WorkbenchDialog";

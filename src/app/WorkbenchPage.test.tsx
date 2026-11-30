@@ -3,8 +3,8 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { Provider } from "react-redux";
 import { HashRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
-import App from "../App";
-import { createAppStore } from "../store";
+import App from "@/App";
+import { createAppStore } from "@/store";
 
 afterEach(() => {
   cleanup();

@@ -1,9 +1,9 @@
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { X } from "lucide-react";
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { Button } from "../components/ui/button";
-import { Dialog as Modal, DialogContent, DialogHeader, DialogTitle } from "../components/ui/dialog";
-import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle } from "../components/ui/sheet";
+import { Button } from "@/components/ui/button";
+import { Dialog as Modal, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 export const DetailPanelHost = createContext<HTMLElement | null>(null);
 

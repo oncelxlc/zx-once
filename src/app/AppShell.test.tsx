@@ -5,8 +5,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
-import App from "../App";
-import { createAppStore } from "../store";
+import App from "@/App";
+import { createAppStore } from "@/store";
 import { AppShell } from "./AppShell";
 import { setTheme, setTranslucency, setTransparencyPercent } from "./preferencesSlice";
 

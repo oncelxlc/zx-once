@@ -1,6 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { useLayoutEffect, useRef } from "react";
-import { isWindowsDesktop } from "../lib/isWindowsDesktop";
+import { isWindowsDesktop } from "@/lib/isWindowsDesktop";
 import type { Theme, ThemeTransition } from "./navigation";
 
 /**

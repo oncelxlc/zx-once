@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect } from "react";
 import { useSelector, useStore } from "react-redux";
 import { useLocation, useNavigate, useNavigationType } from "react-router";
-import type { RootState } from "../store";
+import type { RootState } from "@/store";
 import { navigationHistory } from "./navigationHistory";
 
 const viewParam: Record<string, string> = {

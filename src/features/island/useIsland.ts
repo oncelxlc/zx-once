@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useReducer } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import type { RootState } from "../../store";
+import type { RootState } from "@/store";
 import { islandApi } from "./islandApi";
 import { island } from "./islandSlice";
 

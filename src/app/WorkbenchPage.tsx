@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Link, useSearchParams, type To } from "react-router";
-import { buttonVariants } from "../components/ui/button";
-import { SidebarInset } from "../components/ui/sidebar";
-import { cn } from "../lib/utils";
+import { buttonVariants } from "@/components/ui/button";
+import { SidebarInset } from "@/components/ui/sidebar";
+import { cn } from "@/lib/utils";
 import { DetailPanelHost } from "./WorkbenchDialog";
 import { useRecordWorkbenchPage } from "./useWorkbenchNavigation";
 

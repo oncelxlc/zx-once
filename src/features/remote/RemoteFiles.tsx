@@ -2,12 +2,12 @@ import * as stylex from "@stylexjs/stylex";
 import { ChevronRight, Folder, FileText } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Panel, ui } from "../../app/workbenchUi";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../../components/ui/table";
-import { Button } from "../../components/ui/button";
-import { Badge } from "../../components/ui/badge";
-import { Empty, EmptyHeader, EmptyDescription, EmptyTitle } from "../../components/ui/empty";
-import type { RootState } from "../../store";
+import { Panel, ui } from "@/app/workbenchUi";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Empty, EmptyHeader, EmptyDescription, EmptyTitle } from "@/components/ui/empty";
+import type { RootState } from "@/store";
 import { completeTransfer, enqueueTransfer } from "./remoteSlice";
 import type { RemoteFile, Server } from "./remoteSamples";
 

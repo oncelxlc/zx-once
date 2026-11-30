@@ -2,9 +2,9 @@ import * as stylex from "@stylexjs/stylex";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router";
-import { Dialog, ui } from "../../app/workbenchUi";
-import { Button } from "../../components/ui/button";
-import type { RootState } from "../../store";
+import { Dialog, ui } from "@/app/workbenchUi";
+import { Button } from "@/components/ui/button";
+import type { RootState } from "@/store";
 import { ProjectForm, type ProjectFields } from "./ProjectForm";
 import { projectTime, type Project } from "./projectsSlice";
 

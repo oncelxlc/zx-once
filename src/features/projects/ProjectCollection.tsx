@@ -2,11 +2,11 @@ import * as stylex from "@stylexjs/stylex";
 import { FolderGit2, Pin } from "lucide-react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router";
-import { ui } from "../../app/workbenchUi";
-import { Badge } from "../../components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../../components/ui/table";
-import type { RootState } from "../../store";
+import { ui } from "@/app/workbenchUi";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import type { RootState } from "@/store";
 import { projectTime, type Project } from "./projectsSlice";
 
 export function ProjectCollection({ projects, grid }: { projects: Project[]; grid: boolean }) {

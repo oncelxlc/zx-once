@@ -1,4 +1,4 @@
-import { readPreference } from "../../app/localPreferences";
+import { readPreference } from "@/app/localPreferences";
 
 export const widgetNames = {
   recent: "最近项目", environment: "开发环境", git: "Git 动态",

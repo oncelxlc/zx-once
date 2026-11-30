@@ -2,20 +2,18 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router";
-import { afterEach, expect, it, vi } from "vitest";
-import { SidebarProvider } from "../components/ui/sidebar";
-import { TooltipProvider } from "../components/ui/tooltip";
-import { createAppStore } from "../store";
+import { afterEach, expect, it } from "vitest";
+import { SidebarProvider } from "@/components/ui/sidebar";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { createAppStore } from "@/store";
 import { AppSidebar } from "./AppSidebar";
 import { defaults } from "./navigation";
 
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+afterEach(cleanup);
 
 it("keeps customized groups and pins when migrating the former automatic sidebar width", () => {
   const saved = { ...defaults, sidebar: "auto", groups: [...defaults.groups].reverse(), pins: ["projects"] };
-  vi.stubGlobal("localStorage", {
-    getItem: (key: string) => key === "zx-once.workbench.preferences.v1" ? JSON.stringify(saved) : null,
-  });
+  localStorage.setItem("zx-once.workbench.preferences.v1", JSON.stringify(saved));
   expect(createAppStore().getState().preferences).toEqual({ ...saved, sidebar: "collapsed" });
 });
 

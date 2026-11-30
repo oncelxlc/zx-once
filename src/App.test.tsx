@@ -15,7 +15,6 @@ import { createAppStore } from "./store";
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  window.localStorage?.clear();
 });
 
 function renderAt(hash: string) {
@@ -42,7 +41,6 @@ it("shows the six resource modules on the overview", () => {
 });
 
 it("keeps the order and visibility of saved modules after removing shortcuts", async () => {
-  mockLocalStorage();
   localStorage.setItem(layoutKey, JSON.stringify([
     { id: "activity", visible: true }, { id: "shortcuts", visible: true }, { id: "recent", visible: false },
   ]));
@@ -63,7 +61,6 @@ it("keeps the order and visibility of saved modules after removing shortcuts", a
 
 it("keeps the sidebar toggle in place and reaches recent projects from the collapsed sidebar", async () => {
   vi.stubGlobal("innerWidth", 1280);
-  mockLocalStorage();
   renderAt("#/");
   const nav = within(screen.getByRole("navigation", { name: "主导航" }));
   const toggle = screen.getByRole("button", { name: "展开导航", expanded: false });
@@ -164,16 +161,7 @@ it("keeps section navigation outside the header and scrollable content as pages 
   expect(screen.getByRole("contentinfo", { name: "工作台状态" })).toBe(footer);
 });
 
-function mockLocalStorage() {
-  const storage = new Map<string, string>();
-  vi.stubGlobal("localStorage", {
-    getItem: (key: string) => storage.get(key) ?? null,
-    setItem: (key: string, value: string) => storage.set(key, value),
-  });
-}
-
 it("adds the island to an existing customized navigation without resetting preferences", () => {
-  mockLocalStorage();
   const groups = [...defaults.groups].reverse().map(group =>
     group.id === "workbench" ? { ...group, title: "常用" } : group);
   const expected = { ...defaults, sidebar: "collapsed", groups, pins: ["projects"] };
@@ -186,7 +174,6 @@ it("adds the island to an existing customized navigation without resetting prefe
 });
 
 it("recovers an unknown transition and restores the chosen effect after reload", async () => {
-  mockLocalStorage();
   const saved = { ...defaults, theme: "dark", pins: ["projects"] };
   localStorage.setItem("zx-once.workbench.preferences.v1", JSON.stringify({ ...saved, themeTransition: "obsolete" }));
   const store = renderAt("#/settings/appearance");
@@ -211,13 +198,11 @@ it.each([
   { saved: { enabled: true, percent: 0 }, expected: { enabled: true, percent: 0 } },
   { saved: { enabled: false, percent: 100 }, expected: { enabled: false, percent: 100 } },
 ])("restores frame translucency from $saved", ({ saved, expected }) => {
-  mockLocalStorage();
   localStorage.setItem("zx-once.workbench.preferences.v1", JSON.stringify({ ...defaults, translucency: saved }));
   expect(createAppStore().getState().preferences.translucency).toEqual(expected);
 });
 
 it("keeps the frame transparency percentage when disabled and after reload", async ({ onTestFinished }) => {
-  mockLocalStorage();
   // Base UI exposes the thumb once it measures the track, which jsdom leaves at zero width.
   const measure = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 180, 12));
   onTestFinished(() => measure.mockRestore());
@@ -249,7 +234,6 @@ it.each([
   { saved: '{"theme":"invalid"}', systemDark: false, theme: "system", resolved: "light" },
   { saved: "malformed", systemDark: true, theme: "system", resolved: "dark" },
 ])("keeps the first-paint and mounted themes in sync for $saved", ({ saved, systemDark, theme, resolved }) => {
-  mockLocalStorage();
   localStorage.setItem("zx-once.workbench.preferences.v1", saved);
   vi.stubGlobal("matchMedia", (media: string) => Object.assign(new EventTarget(), {
     matches: media === "(prefers-color-scheme: dark)" && systemDark,
@@ -268,10 +252,11 @@ it.each([
 });
 
 it("follows system changes, keeps explicit themes across reloads, and preserves workbench data", async () => {
-  mockLocalStorage();
   const query = Object.assign(new EventTarget(), { matches: true });
   vi.stubGlobal("matchMedia", (media: string) => media === "(prefers-color-scheme: dark)" ? query : new EventTarget());
   const store = renderAt("#/settings/appearance");
+  // The lazy settings route records its history entry when the page commits.
+  const dark = await screen.findByRole("button", { name: "深色" });
   const { preferences, ...business } = store.getState();
   const root = document.documentElement;
   const expectTheme = (theme: "light" | "dark") => {
@@ -287,7 +272,6 @@ it("follows system changes, keeps explicit themes across reloads, and preserves 
   expectTheme("dark");
   changeSystem(false);
   expectTheme("light");
-  const dark = await screen.findByRole("button", { name: "深色" });
   fireEvent.click(dark);
   expectTheme("dark");
   changeSystem(false);

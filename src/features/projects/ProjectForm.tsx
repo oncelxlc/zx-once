@@ -1,9 +1,9 @@
 import * as stylex from "@stylexjs/stylex";
-import { useState, type FormEvent } from "react";
-import { Dialog, ui } from "../../app/workbenchUi";
-import { Button } from "../../components/ui/button";
-import { Field, FieldError, FieldGroup, FieldLabel } from "../../components/ui/field";
-import { Input } from "../../components/ui/input";
+import { useState, type SubmitEvent } from "react";
+import { Dialog, ui } from "@/app/workbenchUi";
+import { Button } from "@/components/ui/button";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import type { Project } from "./projectsSlice";
 
 export type ProjectFields = Pick<Project, "name" | "path" | "language" | "tags" | "ide">;
@@ -21,7 +21,7 @@ export function ProjectForm({ project, onClose, onSave }: {
   const invalidName = Boolean(error && !name.trim());
   const invalidPath = Boolean(error && !path.trim());
 
-  function save(event: FormEvent) {
+  function save(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!name.trim() || !path.trim()) {
       setError("请填写项目名称和本地路径。");

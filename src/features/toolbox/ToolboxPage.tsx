@@ -1,18 +1,18 @@
 import * as stylex from "@stylexjs/stylex";
 import { Binary, Braces, Clock3, Copy, Eraser, History } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { Link, useSearchParams } from "react-router";
-import { readPreference, writePreference } from "../../app/localPreferences";
-import { SecondaryNav, WorkbenchPage } from "../../app/WorkbenchPage";
-import { Panel, ui } from "../../app/workbenchUi";
-import { ChoiceSelect } from "../../app/ChoiceSelect";
-import { Button, buttonVariants } from "../../components/ui/button";
-import { Empty, EmptyHeader, EmptyTitle } from "../../components/ui/empty";
-import { Field, FieldError, FieldGroup, FieldLabel } from "../../components/ui/field";
-import { Input } from "../../components/ui/input";
-import { Textarea } from "../../components/ui/textarea";
-import { cn } from "../../lib/utils";
-import { notify } from "../../app/toasts";
+import { readPreference, writePreference } from "@/app/localPreferences.ts";
+import { SecondaryNav, WorkbenchPage } from "@/app/WorkbenchPage";
+import { Panel, ui } from "@/app/workbenchUi";
+import { ChoiceSelect } from "@/app/ChoiceSelect";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils.ts";
+import { notify } from "@/app/toasts";
 import { convertBase64, convertTimestamp, formatJson, type TimeUnit, type TimeZone } from "./conversions";
 
 const tools = [
@@ -78,7 +78,7 @@ function ToolEditor({ tool, remember }: { tool: Tool; remember: () => void }) {
   const [zone, setZone] = useState<TimeZone>("utc");
   const timestamp = tool.id === "timestamp";
   function invalidate() { setOutput(null); setError(""); }
-  function run(event: FormEvent) {
+  function run(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     try {
       const value = tool.id === "json" ? formatJson(input)

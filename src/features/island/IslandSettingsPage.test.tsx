@@ -3,10 +3,10 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { Provider } from "react-redux";
 import { HashRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
-import App from "../../App";
-import { setTheme } from "../../app/preferencesSlice";
-import { mainWindowSession } from "../../mainWindowSession";
-import { createAppStore } from "../../store";
+import App from "@/App";
+import { setTheme } from "@/app/preferencesSlice";
+import { mainWindowSession } from "@/mainWindowSession";
+import { createAppStore } from "@/store";
 import defaults from "./defaults.json";
 import { islandApi } from "./islandApi";
 import { island } from "./islandSlice";

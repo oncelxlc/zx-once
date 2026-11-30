@@ -1,9 +1,9 @@
 import * as stylex from "@stylexjs/stylex";
 import { ArrowDown, ArrowUp, RotateCcw } from "lucide-react";
-import { Dialog } from "../../app/workbenchUi";
-import { Button } from "../../components/ui/button";
-import { Checkbox } from "../../components/ui/checkbox";
-import { Field, FieldGroup, FieldLabel } from "../../components/ui/field";
+import { Dialog } from "@/app/workbenchUi";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { defaultLayout, widgetNames, type Widget } from "./overviewLayout";
 
 export function OverviewPreferences({ layout, update, close }: { layout: Widget[]; update: (value: Widget[]) => void; close: () => void }) {

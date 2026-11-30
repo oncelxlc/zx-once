@@ -1,5 +1,5 @@
-import { Button } from "../../components/ui/button";
-import { FieldDescription } from "../../components/ui/field";
+import { Button } from "@/components/ui/button";
+import { FieldDescription } from "@/components/ui/field";
 import { islandApi, type NotificationPermission, type NotificationStatus } from "./islandApi";
 import { Check } from "./SettingsFields";
 

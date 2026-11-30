@@ -3,10 +3,10 @@ import { Activity, ArrowRight, Blocks, Cable, ChevronRight, CircleDot, FolderGit
 import type { ComponentProps, ReactNode } from "react";
 import { useSelector } from "react-redux";
 import { Link, useSearchParams } from "react-router";
-import { Panel, ui } from "../../app/workbenchUi";
-import { Badge } from "../../components/ui/badge";
-import { Empty, EmptyContent, EmptyHeader, EmptyTitle } from "../../components/ui/empty";
-import type { RootState } from "../../store";
+import { Panel, ui } from "@/app/workbenchUi";
+import { Badge } from "@/components/ui/badge";
+import { Empty, EmptyContent, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
+import type { RootState } from "@/store";
 import { projectTime } from "../projects/projectsSlice";
 
 function ViewAll({ to, name }: { to: string; name: string }) {

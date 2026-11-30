@@ -1,11 +1,11 @@
 import * as stylex from "@stylexjs/stylex";
 import { createContext, useContext, useId } from "react";
-import { ChoiceSelect } from "../../app/ChoiceSelect";
-import { Button } from "../../components/ui/button";
-import { Checkbox } from "../../components/ui/checkbox";
-import { Field, FieldLabel } from "../../components/ui/field";
-import { Input } from "../../components/ui/input";
-import { Slider } from "../../components/ui/slider";
+import { ChoiceSelect } from "@/app/ChoiceSelect";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Slider } from "@/components/ui/slider";
 
 export const IslandFieldsDisabled = createContext(false);
 
